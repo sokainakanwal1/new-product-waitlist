@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI → $$$ | Waitlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gradient: linear-gradient(90deg, #00f0ff 0%, #5773ff 50%, #ff00e0 100%);
+      --gradient-hover: linear-gradient(90deg, #ff00e0 0%, #5773ff 50%, #00f0ff 100%);
+      --pulse: 0 0 20px rgba(0, 240, 255, 0.7);
+      --glass: rgba(255, 255, 255, 0.05);
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .container {
+      padding: 2rem;
+      max-width: 800px;
+      width: 90%;
+    }
+    
+    .title {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 900;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    
+    .subtitle {
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      font-weight: 600;
+      margin-bottom: 3rem;
+      opacity: 0.9;
+    }
+    
+    .highlight {
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    
+    .step {
+      background: var(--glass);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      font-weight: 800;
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 120px;
+    }
+    
+    .step:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 3rem auto;
+      max-width: 500px;
+    }
+    
+    .benefit-item {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border-radius: 8px;
+      padding: 1.2rem;
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .benefit-item:hover {
+      transform: translateX(5px);
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .cta-button {
+      background: var(--gradient);
+      color: black;
+      padding: clamp(1rem, 4vw, 1.5rem) clamp(2rem, 6vw, 3rem);
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      font-weight: 800;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      margin: 2rem 0;
+      box-shadow: var(--pulse);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .cta-button:hover {
+      background: var(--gradient-hover);
+      box-shadow: 0 0 30px rgba(255, 0, 224, 0.7);
+      transform: translateY(-3px) scale(1.02);
+    }
+    
+    .cta-button:active {
+      transform: translateY(1px);
+    }
+    
+    .counter {
+      font-size: clamp(0.9rem, 3vw, 1.1rem);
+      font-weight: 600;
+      margin-top: 2rem;
+      opacity: 0.8;
+    }
+    
+    .counter-number {
+      font-weight: 800;
+      color: #00f0ff;
+    }
+    
+    /* Animated background elements */
+    .bg-circle {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.15;
+      z-index: -1;
+    }
+    
+    .circle-1 {
+      width: min(80vw, 300px);
+      height: min(80vw, 300px);
+      background: #00f0ff;
+      top: -10%;
+      left: -10%;
+      animation: float 8s infinite ease-in-out;
+    }
+    
+    .circle-2 {
+      width: min(90vw, 400px);
+      height: min(90vw, 400px);
+      background: #ff00e0;
+      bottom: -10%;
+      right: -10%;
+      animation: float 10s infinite ease-in-out reverse;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(5%, 5%); }
+    }
+    
+    @media (max-width: 480px) {
+      .steps {
+        gap: 1rem;
+      }
+      
+      .step {
+        padding: 1rem 1.2rem;
+        min-width: 100px;
+      }
+      
+      .benefit-item {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated background elements -->
+  <div class="bg-circle circle-1"></div>
+  <div class="bg-circle circle-2"></div>
+  
+  <div class="container">
+    <h1 class="title">AI → $$$</h1>
+    <p class="subtitle">The <span class="highlight">180-Day Blueprint</span> to turn AI into your personal money printer</p>
+    
+    <div class="steps">
+      <div class="step">Ship Prompts</div>
+      <div class="step">Build SaaS</div>
+      <div class="step">Print Cash</div>
+    </div>
+  
+    
+    <a href="https://forms.gle/8mVEFXWTu1YYX4Y68" class="cta-button" target="_blank">
+      JOIN THE WAITLIST →
+    </a>
+    
+    <div class="counter">
+      <span class="counter-number">1,243+</span> hustlers already onboard
+    </div>
+  </div>
+</body>
+</html>
